@@ -20,7 +20,7 @@ from filer.fields.folder import FilerFolderField
 
 from .compat import build_plugin_tree
 from .constants import WEBHOOK_METHODS
-from .fields import AldrynFormsLinkField
+from .fields import AldrynFormsLinkField, SubmissionDataField
 from .helpers import is_form_element
 from .sizefield.models import FileSizeField
 from .utils import ALDRYN_FORMS_ACTION_BACKEND_KEY_MAX_SIZE, get_action_backends
@@ -651,7 +651,7 @@ class FormSubmissionBase(models.Model):
         editable=False
     )
 
-    data = models.TextField(blank=True, editable=False)
+    data = SubmissionDataField(blank=True, editable=False)
     recipients = models.TextField(
         verbose_name=_('users notified'),
         blank=True,

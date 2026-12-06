@@ -21,6 +21,7 @@ from import_export.fields import Field
 from import_export.resources import Resource
 
 from ..api.webhook import collect_submissions_data, send_submissions_data
+from ..fields import get_submission_data_codec
 from ..models import FormSubmission, Webhook
 from .utils import PrettyJsonEncoder
 
@@ -99,9 +100,16 @@ class BaseFormSubmissionAdmin(admin.ModelAdmin):
     def has_add_permission(self, request):
         return False
 
+    def get_search_fields(self, request):
+        search_fields = super().get_search_fields(request)
+        if get_submission_data_codec() is not None:
+            # The data is encoded (e.g. encrypted) in the database, it cannot be searched with SQL.
+            search_fields = [field for field in search_fields if field != "data"]
+        return search_fields
+
     def get_search_results(self, request, queryset, search_term):
         queryset, may_have_duplicates = super().get_search_results(request, queryset, search_term)
-        if search_term:
+        if search_term and get_submission_data_codec() is None:
             try:
                 re.match(search_term, "")
                 queryset |= self.model.objects.filter(data__regex=search_term)
