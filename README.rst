@@ -8,6 +8,7 @@ Fork of `djangocms-aldryn-forms <https://github.com/CZ-NIC/djangocms-aldryn-form
 
 - Avoid dynamic migrations via settings-changes: https://github.com/CZ-NIC/djangocms-aldryn-forms/pull/6
 - Avoid dynamic migrations when settings.LANGUAGE_CODE changes
+- Optionally encode (e.g. encrypt) submitted form data in the database, see `Submission data codec`_
 
 Continuation of the deprecated project `Divio Aldryn Forms <https://github.com/divio/aldryn-forms>`_.
 
